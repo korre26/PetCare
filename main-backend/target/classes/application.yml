@@ -1,0 +1,17 @@
+server:
+  port: 8080
+  error:
+    include-message: always
+
+spring:
+  application:
+    name: petcare
+  datasource:
+    # Real TCP connection to the PostgreSQL container started by docker-compose.yml
+    url: jdbc:postgresql://localhost:5432/petcare
+    username: petcare
+    password: petcare
+  jpa:
+    hibernate:
+      ddl-auto: update      # creates the "note" table automatically (demo only)
+    open-in-view: false

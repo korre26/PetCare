@@ -1,0 +1,22 @@
+# PostgreSQL as a separate process, reachable at localhost:5432.
+# The values here match src/main/resources/application.yml (petcare only, not real secrets).
+services:
+  db:
+    image: postgres:16
+    container_name: petcare-db
+    environment:
+      POSTGRES_DB: petcare
+      POSTGRES_USER: petcare
+      POSTGRES_PASSWORD: petcare
+    ports:
+      - "5432:5432"
+    volumes:
+      - dbdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U petcare -d petcare"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  dbdata:
