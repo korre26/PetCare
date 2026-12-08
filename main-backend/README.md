@@ -20,4 +20,4 @@ GET/POST /api/visits, GET/POST /api/vaccines
 Errors: 400 invalid input, 404 not found, 409 conflict (overlapping time); JSON body has "message".
 
 ## Inspect the foreign keys
-docker exec -it demo-db psql -U demo -d demo -c "\d appointment"
+docker exec -it petcare-db psql -U petcare -d petcare -c "\d appointment"
