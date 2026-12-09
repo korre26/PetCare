@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Κτηνίατρος - PetCare</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <h1>PetCare</h1>
+        <nav>
+            <a href="index.html">Αρχική</a>
+            <a href="katoikidia.html">Τα κατοικίδιά μου</a>
+            <a href="rantevou.html">Ραντεβού</a>
+            <a href="istoriko.html">Ιστορικό</a>
+            <a href="kthniatros.html">Κτηνίατρος</a>
+            <a href="login.html">Σύνδεση</a>
+            <a href="register.html">Εγγραφή</a>
+        </nav>
+    </header>
+
+    <main>
+        <h2>Πίνακας κτηνιάτρου</h2>
+        <p>Διαχείριση ραντεβού και ιστορικού κατοικιδίων.</p>
+
+        <section>
+            <h2>Διαχείριση ραντεβού</h2>
+            
+            <label for="appointmentFilter">Κατάσταση ραντεβού:</label>
+
+            <select id="appointmentFilter">
+                <option value="all">Όλα τα ραντεβού</option>
+                <option value="Εκκρεμεί">Εκκρεμή</option>
+                <option value="Επιβεβαιωμένο">Επιβεβαιωμένα</option>
+                <option value="Ακυρωμένο">Ακυρωμένα</option>
+            </select>
+            
+            <label for="appointmentSearch">Αναζήτηση κατοικιδίου:</label>
+
+            <input
+                type="text"
+                id="appointmentSearch"
+                placeholder="Πληκτρολογήστε όνομα κατοικιδίου"
+            >
+
+            <div id="vetAppointments"></div>
+        </section>
+
+        <section>
+            <h2>Ιστορικό επισκέψεων</h2>
+            <div id="vetVisitList"></div>
+        </section>
+
+        <section>
+            <h2>Καταχώριση επίσκεψης</h2>
+
+            <form id="visitForm">
+                <label for="visitPet">Κατοικίδιο:</label>
+                <select id="visitPet" required>
+                    <option value="">Επιλέξτε κατοικίδιο</option>
+                </select>          
+
+                <label for="visitDate">Ημερομηνία επίσκεψης:</label>
+                <input type="date" id="visitDate" required>
+
+                <label for="visitNotes">Σημειώσεις:</label>
+                <textarea id="visitNotes" rows="4" required></textarea>
+
+                <label for="visitTreatment">Θεραπεία:</label>
+                <textarea id="visitTreatment" rows="3"></textarea>
+
+                <button type="submit">Καταχώριση</button>
+            </form>
+
+            <p id="visitMessage" role="status"></p>
+        </section>
+
+        <section>
+            <h2>Διαθεσιμότητα κτηνιάτρου</h2>
+
+            <form id="availabilityForm">
+                <label for="availableDate">Ημερομηνία:</label>
+                <input type="date" id="availableDate" required>
+
+                <label for="startTime">Από:</label>
+                <input type="time" id="startTime" required>
+
+                <label for="endTime">Έως:</label>
+                <input type="time" id="endTime" required>
+
+                <button type="submit">Ορισμός διαθεσιμότητας</button>
+            </form>
+
+            <p id="availabilityMessage" role="status"></p>
+            
+            <h3>Οι διαθέσιμες ώρες μου</h3>
+
+            <div id="availabilityList"></div>
+        
+        </section>
+
+        <section>
+            <h2>Καταχώριση εμβολιασμού</h2>
+
+            <form id="vaccineForm">
+                <label for="vaccinePet">Κατοικίδιο:</label>
+                <select id="vaccinePet" required>
+                    <option value="">Επιλέξτε κατοικίδιο</option>
+                </select>
+
+                <label for="vaccineName">Όνομα εμβολίου:</label>
+                <input type="text" id="vaccineName" required>
+
+                <label for="vaccineDate">Ημερομηνία:</label>
+                <input type="date" id="vaccineDate" required>
+
+                <button type="submit">Καταχώριση εμβολίου</button>
+            </form>
+
+            <p id="vaccineMessage" role="status"></p>
+        </section>
+    </main>
+
+    <footer>
+    <p>© 2026 PetCare | Φροντίδα για κάθε κατοικίδιο</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
