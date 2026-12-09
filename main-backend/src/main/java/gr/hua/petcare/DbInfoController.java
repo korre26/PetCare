@@ -10,7 +10,7 @@ import java.sql.SQLException;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-/** Proves the app is really talking to an external PostgreSQL server over TCP. */
+
 @RestController
 public class DbInfoController {
 
