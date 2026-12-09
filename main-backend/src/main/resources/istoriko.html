@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ιστορικό - PetCare</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <h1>PetCare</h1>
+        <nav>
+            <a href="index.html">Αρχική</a>
+            <a href="katoikidia.html">Τα κατοικίδιά μου</a>
+            <a href="rantevou.html">Ραντεβού</a>
+            <a href="istoriko.html">Ιστορικό</a>
+            <a href="kthniatros.html">Κτηνίατρος</a>
+            <a href="login.html">Σύνδεση</a>
+            <a href="register.html">Εγγραφή</a>
+        </nav>
+    </header>
+
+    <main>
+        <h2>Ιστορικό υγείας κατοικιδίων</h2>
+        <p>Δείτε τις επισκέψεις, τους εμβολιασμούς και τις θεραπείες των κατοικιδίων σας.</p>
+
+        <section>
+            <h3>Επιλογή κατοικιδίου</h3>
+
+            <label for="historyPet">Κατοικίδιο:</label>
+            <select id="historyPet">
+                <option value="">Όλα τα κατοικίδια</option>
+            </select>
+        </section>
+
+        <section>
+            <h2>Επισκέψεις</h2>
+
+            <div id="visitList"></div>
+        </section>
+
+        <section>
+            <h2>Εμβολιασμοί</h2>
+            <div id="vaccineList"></div>
+        </section>
+
+        <section>
+            <h2>Θεραπείες</h2>
+
+            <div id="treatmentList"></div>
+        </section>
+
+    </main>
+
+    <footer>
+    <p>© 2026 PetCare | Φροντίδα για κάθε κατοικίδιο</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
