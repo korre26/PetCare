@@ -12,7 +12,7 @@ import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.util.List;
 
-/** All business rules live here; controllers never touch repositories. */
+/** All business rules live here; */
 @Service
 public class PetCareService {
 
@@ -37,7 +37,7 @@ public class PetCareService {
     }
 
     // Read methods: controllers ask the service, so they never touch a repository directly.
-    // Sort.by(...) becomes ORDER BY in the SQL query.
+    // Sort.by() becomes ORDER BY in the SQL query.
     public List<Pet> listPets() { return pets.findAll(Sort.by("id")); }
     public List<Appointment> listAppointments() { return appointments.findAll(Sort.by("day", "startTime")); }
     public List<VetAvailability> listAvailability() { return availability.findAll(Sort.by("day", "startTime")); }
@@ -59,7 +59,7 @@ public class PetCareService {
      * Appointments, visits and vaccines have a foreign key (pet_id) to the pet, so PostgreSQL
      * refuses to delete the pet while those rows exist. They must be deleted first.
      * @Transactional puts all four deletes in ONE database transaction: if any step fails,
-     * everything is rolled back and nothing stays half-deleted (atomicity, the "A" in ACID).
+     * everything is rolled back and nothing stays half-deleted.
      */
     @Transactional
     public void deletePet(Long id) {
@@ -75,7 +75,7 @@ public class PetCareService {
      * with an HTTP error (400 invalid input, 404 unknown pet, 409 time already taken).
      * Nothing is written to the database unless every rule passes.
      * Note: two requests arriving at the same moment could both pass the overlap check before either
-     * saves. A database constraint or a lock would close that gap (a good topic for the report).
+     * saves. A database constraint or a lock would close that gap.
      */
     @Transactional
     public Appointment book(Long petId, LocalDate day, LocalTime time, String reason) {
@@ -90,7 +90,7 @@ public class PetCareService {
         LocalTime end = time.plusMinutes(MINUTES);
         if (time.isBefore(OPEN) || time.isAfter(CLOSE.minusMinutes(MINUTES))) throw bad("Το ωράριο του κτηνιατρείου είναι 09:00–17:00.");
         // Rule 3: the vet must have declared a free period that fully contains this slot.
-        // anyMatch(...) is true if at least one availability row on that day covers [time, end].
+        // anyMatch() is true if at least one availability row on that day covers [time, end].
         boolean offered = availability.findByDay(day).stream()
                 .anyMatch(a -> !time.isBefore(a.startTime) && !end.isAfter(a.endTime));
         if (!offered) throw bad("Ο κτηνίατρος δεν έχει δηλώσει διαθεσιμότητα για αυτή την ημερομηνία και ώρα.");
@@ -184,7 +184,7 @@ public class PetCareService {
     }
 
     /**
-     * Generic "required field" check. Object... accepts any number of values of any type.
+     * Generic "required field" check. Object accepts any number of values of any type.
      * A value is invalid if it is null, or if it is a String that is empty or only spaces.
      * ("v instanceof String s" tests the type and gives the name s in one step.)
      */
@@ -195,7 +195,7 @@ public class PetCareService {
     }
 
     // Helpers that build the HTTP errors. They only RETURN the exception; the caller writes
-    // "throw bad(...)". Spring catches a ResponseStatusException and sends that status code and
+    // "throw bad()". Spring catches a ResponseStatusException and sends that status code and
     // message to the browser: 400 = invalid input, 404 = not found, 409 = conflict with existing data.
     private static ResponseStatusException bad(String m) { return new ResponseStatusException(HttpStatus.BAD_REQUEST, m); }
     private static ResponseStatusException notFound(String m) { return new ResponseStatusException(HttpStatus.NOT_FOUND, m); }
