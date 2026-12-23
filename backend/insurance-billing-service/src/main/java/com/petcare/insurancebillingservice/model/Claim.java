@@ -16,25 +16,25 @@ public class Claim {
     private Long petId;
 
     @Column(name = "owner_tax_number", nullable = false)
-    private String ownerTaxNumber; // ΑΦΜ Ιδιοκτήτη
+    private String ownerTaxNumber; 
 
     @Column(name = "claim_type", nullable = false)
-    private String claimType; // π.χ. "VACCINATION", "SURGERY", "CHECKUP"
+    private String claimType; // "VACCINATION", "SURGERY", "CHECKUP"
 
     @Column(nullable = false)
     private BigDecimal amount;
 
     @Column(nullable = false)
-    private String status; // π.χ. "PENDING", "APPROVED", "REJECTED"
+    private String status; // "PENDING", "APPROVED", "REJECTED"
 
     @Column(name = "created_at", nullable = false, updatable = false)
     private LocalDateTime createdAt;
 
-    // Default Constructor (Απαραίτητος για το JPA/Hibernate)
+    // Default Constructor for JPA/Hibernate
     public Claim() {
     }
 
-    // Constructor με πεδία
+    // Constructor
     public Claim(Long petId, String ownerTaxNumber, String claimType, BigDecimal amount, String status) {
         this.petId = petId;
         this.ownerTaxNumber = ownerTaxNumber;
