@@ -18,7 +18,7 @@ import java.util.Map;
 
 @RestController
 @RequestMapping("/api/external/insurance")
-@Tag(name = "External Insurance & Billing API", description = "Αυτόνομο black-box microservice ασφαλιστικής κάλυψης και αποζημιώσεων (Port 8081)")
+@Tag(name = "External Insurance & Billing API", description = "Autonomous black-box microservice for insurance coverage and claims (Port 8081)")
 public class ClaimController {
 
     private final ClaimService claimService;
