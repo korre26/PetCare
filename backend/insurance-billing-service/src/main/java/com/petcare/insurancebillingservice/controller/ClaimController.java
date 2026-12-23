@@ -41,7 +41,7 @@ public class ClaimController {
         errorBody.put("timestamp", LocalDateTime.now());
         errorBody.put("status", HttpStatus.UNAUTHORIZED.value());
         errorBody.put("error", "Unauthorized");
-        errorBody.put("message", "Λείπει ή είναι άκυρο το header X-API-KEY");
+        errorBody.put("message", "Missing or invalid X-API-KEY header");
         return new ResponseEntity(errorBody, HttpStatus.UNAUTHORIZED);
     }
 
